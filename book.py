@@ -96,8 +96,8 @@ def find_newest_book_of_catalog():
     connection = get_connection()
     cursor = connection.cursor()
     cursor.execute('''
-    select c.name, max(b.published_year) from book b 
-    join catalog c on b.catalog_id = c.id  group by c.name''')
+    select c.name, max(b.published_year) from book b     
+    join catalog c on b.catalog_id = c.id group by c.name''')
     data = cursor.fetchall()
     print(' --- NAME | YEAR --- ')
     for d in data:
